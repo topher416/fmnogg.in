@@ -8,8 +8,8 @@ export default function NextShow() {
         Next show
       </p>
       <img
-        src="/images/reggies-logo.png"
-        alt="Reggies"
+        src="/images/livewire-logo.png"
+        alt="Live Wire Lounge"
         className="w-64 rounded-[4px] bg-[#e8e2d9] px-3 py-2 sm:w-80"
       />
       <h2 className="mt-6 text-[2.2rem] font-semibold leading-none text-white/90 sm:text-[2.8rem]">
@@ -17,7 +17,7 @@ export default function NextShow() {
       </h2>
       <p className="mt-3 text-[1.05rem] text-white/75">{SHOW.detail}</p>
       <p className="mt-1 text-[0.95rem] text-white/45">
-        reggies, {SHOW.area}
+        live wire, {SHOW.area}
       </p>
     </section>
   );

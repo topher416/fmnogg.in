@@ -26,6 +26,17 @@ export interface ArchiveShow {
 
 export const SHOWS: ArchiveShow[] = [
   {
+    date: "Tuesday, December 15, 2026",
+    dateShort: "Dec 15, 2026",
+    venue: "Live Wire Lounge",
+    address: "3394 N Milwaukee Ave",
+    city: "Chicago, IL",
+    status: "upcoming",
+    bill: [{ time: "8:00", act: "a thousand feet per second" }],
+    admission: "Free · 21+",
+    note: "Free show. Set at 8 pm.",
+  },
+  {
     date: "Thursday, April 29, 2027",
     dateShort: "Apr 29, 2027",
     venue: "Reggies Music Joint",
