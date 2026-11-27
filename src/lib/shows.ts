@@ -22,6 +22,14 @@ export interface ArchiveShow {
   youtubeUrl?: string;
   /** Index into LIVE_SETS for the recorded setlist. */
   liveSetIndex?: number;
+  /** Homepage upcoming-shows block fields. */
+  logo?: string;
+  website?: string;
+  mapsUrl?: string;
+  detail?: string;
+  shortDate?: string;
+  shortVenue?: string;
+  area?: string;
 }
 
 export const SHOWS: ArchiveShow[] = [
@@ -35,6 +43,14 @@ export const SHOWS: ArchiveShow[] = [
     bill: [{ time: "8:00", act: "a thousand feet per second" }],
     admission: "Free · 21+",
     note: "Free show. Set at 8 pm.",
+    logo: "/images/livewire-logo.png",
+    website: "https://livewireloungechicago.com",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Live+Wire+Lounge,+3394+N+Milwaukee+Ave,+Chicago,+IL+60641",
+    detail: "free show",
+    shortDate: "12/15/26",
+    shortVenue: "live wire",
+    area: "avondale",
   },
   {
     date: "Thursday, April 29, 2027",
@@ -49,6 +65,14 @@ export const SHOWS: ArchiveShow[] = [
     ],
     admission: "21+",
     note: "Jim Ryan's Classic Albums Night. The band performs Radiohead's In Rainbows in full. The Stem Lords perform The Cult's Sonic Temple.",
+    logo: "/images/reggies-logo.png",
+    website: "https://www.reggieslive.com",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Reggies+Music+Joint,+2105+S+State+St,+Chicago,+IL+60616",
+    detail: "in rainbows in full",
+    shortDate: "4/29/27",
+    shortVenue: "reggies",
+    area: "south loop",
   },
   {
     date: "Friday, October 9, 2026",

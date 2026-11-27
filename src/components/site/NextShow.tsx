@@ -1,24 +1,49 @@
-import { SHOW } from "@/lib/site";
+import { SHOWS } from "@/lib/shows";
 
-/** Next show: logo, date, album, neighborhood. Nothing else. */
+/**
+ * Upcoming shows: venue logo, date, detail. Nothing else.
+ * The logo links to the venue's website; the venue line links
+ * to the venue's Google Maps location.
+ */
 export default function NextShow() {
+  const upcoming = SHOWS.filter((s) => s.status === "upcoming" && s.logo);
   return (
-    <section aria-label="Next show" className="border-b border-white/[0.06] py-10">
+    <section aria-label="Upcoming shows" className="border-b border-white/[0.06] py-10">
       <p className="mb-5 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35">
-        Next show
+        Upcoming shows
       </p>
-      <img
-        src="/images/livewire-logo.png"
-        alt="Live Wire Lounge"
-        className="w-64 rounded-[4px] bg-[#e8e2d9] px-3 py-2 sm:w-80"
-      />
-      <h2 className="mt-6 text-[2.2rem] font-semibold leading-none text-white/90 sm:text-[2.8rem]">
-        {SHOW.shortDate}
-      </h2>
-      <p className="mt-3 text-[1.05rem] text-white/75">{SHOW.detail}</p>
-      <p className="mt-1 text-[0.95rem] text-white/45">
-        live wire, {SHOW.area}
-      </p>
+      <div className="space-y-12">
+        {upcoming.map((show) => (
+          <div key={show.date}>
+            <a
+              href={show.website}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block transition-opacity hover:opacity-85"
+            >
+              <img
+                src={show.logo}
+                alt={show.venue}
+                className="w-80 max-w-full rounded-[4px] bg-[#e8e2d9] px-4 py-3 sm:w-[28rem]"
+              />
+            </a>
+            <h2 className="mt-6 text-[2.2rem] font-semibold leading-none text-white/90 sm:text-[2.8rem]">
+              {show.shortDate}
+            </h2>
+            <p className="mt-3 text-[1.05rem] text-white/75">{show.detail}</p>
+            <p className="mt-1 text-[0.95rem] text-white/45">
+              <a
+                href={show.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white/75 hover:decoration-white/60"
+              >
+                {show.shortVenue}, {show.area}
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
