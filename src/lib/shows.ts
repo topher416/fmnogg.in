@@ -26,6 +26,7 @@ export interface ArchiveShow {
   logo?: string;
   website?: string;
   mapsUrl?: string;
+  ticketsUrl?: string;
   detail?: string;
   shortDate?: string;
   shortVenue?: string;
@@ -47,6 +48,8 @@ export const SHOWS: ArchiveShow[] = [
     website: "https://livewireloungechicago.com",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Live+Wire+Lounge,+3394+N+Milwaukee+Ave,+Chicago,+IL+60641",
+    ticketsUrl:
+      "https://dice.fm/partner/tickets/event/78d3ap-taco-tuesday-free-show-a-thousand-feet-per-second-15th-dec-live-wire-lounge-chicago-tickets",
     detail: "free show",
     shortDate: "12/15/26",
     shortVenue: "live wire",

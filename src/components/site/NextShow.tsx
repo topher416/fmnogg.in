@@ -1,7 +1,8 @@
 import { SHOWS } from "@/lib/shows";
 
 /**
- * Upcoming shows: venue logo, date, detail. Nothing else.
+ * Upcoming shows: venue logo, date, detail, and a tickets
+ * link when the show has one.
  * The logo links to the venue's website; the venue line links
  * to the venue's Google Maps location.
  */
@@ -41,6 +42,19 @@ export default function NextShow() {
                 {show.shortVenue}, {show.area}
               </a>
             </p>
+            {show.ticketsUrl && (
+              <a
+                href={show.ticketsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-3 rounded-[4px] bg-[#e8e2d9] px-4 py-2.5 transition-opacity hover:opacity-85"
+              >
+                <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-black/80">
+                  get tickets
+                </span>
+                <img src="/images/dice-logo.svg" alt="DICE" className="h-4 w-auto" />
+              </a>
+            )}
           </div>
         ))}
       </div>
