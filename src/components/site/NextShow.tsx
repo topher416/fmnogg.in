@@ -52,7 +52,9 @@ export default function NextShow() {
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-black/80">
                   get tickets
                 </span>
-                <img src="/images/dice-logo.svg" alt="DICE" className="h-4 w-auto" />
+                {show.ticketsLogo && (
+                  <img src={show.ticketsLogo} alt="" className="h-4 w-auto" />
+                )}
               </a>
             )}
           </div>

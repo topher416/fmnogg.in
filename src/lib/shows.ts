@@ -27,6 +27,8 @@ export interface ArchiveShow {
   website?: string;
   mapsUrl?: string;
   ticketsUrl?: string;
+  /** Vendor logo shown beside the tickets link, when the vendor has one on file. */
+  ticketsLogo?: string;
   detail?: string;
   shortDate?: string;
   shortVenue?: string;
@@ -50,6 +52,7 @@ export const SHOWS: ArchiveShow[] = [
       "https://www.google.com/maps/search/?api=1&query=Live+Wire+Lounge,+3394+N+Milwaukee+Ave,+Chicago,+IL+60641",
     ticketsUrl:
       "https://dice.fm/partner/tickets/event/78d3ap-taco-tuesday-free-show-a-thousand-feet-per-second-15th-dec-live-wire-lounge-chicago-tickets",
+    ticketsLogo: "/images/dice-logo.svg",
     detail: "free show",
     shortDate: "12/15/26",
     shortVenue: "live wire",
@@ -72,6 +75,8 @@ export const SHOWS: ArchiveShow[] = [
     website: "https://www.reggieslive.com",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Reggies+Music+Joint,+2105+S+State+St,+Chicago,+IL+60616",
+    ticketsUrl:
+      "https://www.ticketweb.com/event/jim-ryans-classic-albums-night-reggies-music-joint-tickets/15106113",
     detail: "in rainbows in full",
     shortDate: "4/29/27",
     shortVenue: "reggies",
