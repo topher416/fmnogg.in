@@ -11,7 +11,7 @@ export default function ShowAlerts() {
         <p className="mt-1 text-[0.95rem] text-white/55">
           One email when a show is announced.
         </p>
-        <AlertForm />
+        <AlertForm showVenue={false} />
       </div>
     </section>
   );

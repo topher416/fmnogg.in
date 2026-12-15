@@ -13,7 +13,7 @@ const MESSAGES: Record<string, string> = {
   server_error: "Something went wrong on our end. Try again in a bit.",
 };
 
-export default function AlertForm() {
+export default function AlertForm({ showVenue = true }: { showVenue?: boolean }) {
   const [email, setEmail] = useState("");
   const [venue, setVenue] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -97,26 +97,30 @@ export default function AlertForm() {
           {status === "sending" ? "…" : "Sign up"}
         </button>
       </div>
-      <label
-        htmlFor="alert-venue"
-        className="mt-5 block font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35"
-      >
-        Which Chicago bar should we play next?{" "}
-        <span className="text-white/25 normal-case tracking-normal">
-          — optional
-        </span>
-      </label>
-      <input
-        id="alert-venue"
-        type="text"
-        autoComplete="off"
-        placeholder="e.g. The Empty Bottle"
-        maxLength={80}
-        value={venue}
-        onChange={(e) => setVenue(e.target.value)}
-        disabled={status === "sending"}
-        className="mt-2 w-full border border-white/15 bg-white/[0.03] px-3 py-2.5 text-[0.95rem] text-white/90 placeholder:text-white/25 outline-none focus:border-white/40 disabled:opacity-50"
-      />
+      {showVenue && (
+        <>
+          <label
+            htmlFor="alert-venue"
+            className="mt-5 block font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35"
+          >
+            Which Chicago bar should we play next?{" "}
+            <span className="text-white/25 normal-case tracking-normal">
+              — optional
+            </span>
+          </label>
+          <input
+            id="alert-venue"
+            type="text"
+            autoComplete="off"
+            placeholder="e.g. The Empty Bottle"
+            maxLength={80}
+            value={venue}
+            onChange={(e) => setVenue(e.target.value)}
+            disabled={status === "sending"}
+            className="mt-2 w-full border border-white/15 bg-white/[0.03] px-3 py-2.5 text-[0.95rem] text-white/90 placeholder:text-white/25 outline-none focus:border-white/40 disabled:opacity-50"
+          />
+        </>
+      )}
       {/* honeypot: invisible to humans, irresistible to bots */}
       <input
         type="text"

@@ -10,6 +10,7 @@ import LiteVideo from "./LiteVideo";
 import MinotaurCharm from "./MinotaurCharm";
 import NextShow from "./NextShow";
 import VenueLeaderboard from "./VenueLeaderboard";
+import VenueVoteForm from "./VenueVoteForm";
 
 function KaleidoStrip({ seed }: { seed: number }) {
   return (
@@ -60,6 +61,9 @@ export default function Landing() {
         </section>
         <KaleidoStrip seed={0} />
         <div className="pb-10 [&>section]:mt-10">
+          <div className="mt-14">
+            <VenueVoteForm />
+          </div>
           <Suspense
             fallback={
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-white/60">
