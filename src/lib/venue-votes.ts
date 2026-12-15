@@ -1,7 +1,9 @@
 import { list } from "@vercel/blob";
 
 // "Wanted at" leaderboard: fans vote for the Chicago bar they want us to
-// play next. One vote per subscriber, stored on their subscriber blob.
+// play next. Subscriber votes are stored on their subscriber blob (one per
+// subscriber); the homepage vote form is email-free, so its votes are
+// stored one per IP under votes/. Both aggregate into the leaderboard.
 // When a venue crosses PITCH_THRESHOLD we email its booker with the list.
 
 export const PITCH_THRESHOLD = 15;
@@ -126,35 +128,41 @@ async function readJson<T>(url: string, token: string): Promise<T | null> {
   }
 }
 
-/** Aggregate venue votes across all subscriber blobs. Sorted by votes desc. */
+/** Aggregate venue votes across subscriber blobs and anonymous vote blobs. Sorted by votes desc. */
 export async function getVenueLeaderboard(): Promise<LeaderboardEntry[] | null> {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) return null;
   try {
     const byKey = new Map<string, { display: string; count: number }>();
-    let cursor: string | undefined;
-    do {
-      const page = await list({ prefix: "subscribers/", limit: 100, cursor });
-      for (const b of page.blobs) {
-        const data = await readJson<SubscriberRecord>(b.url, token);
-        const v = data?.venue;
-        if (v && typeof v === "object") {
-          const { key, display } = v as { key?: unknown; display?: unknown };
-          if (typeof key === "string" && typeof display === "string" && key) {
-            // Re-canonicalize at read time: votes stored before a venue
-            // gained an alias (or a suffix rule) still merge into the
-            // canonical row instead of splitting the count.
-            const re = normalizeVenue(display) ?? normalizeVenue(key);
-            const k = re?.key ?? key;
-            const d = re?.display ?? display;
-            const cur = byKey.get(k) ?? { display: d, count: 0 };
-            cur.count += 1;
-            byKey.set(k, cur);
-          }
+    const countVenue = (v: unknown) => {
+      if (v && typeof v === "object") {
+        const { key, display } = v as { key?: unknown; display?: unknown };
+        if (typeof key === "string" && typeof display === "string" && key) {
+          // Re-canonicalize at read time: votes stored before a venue
+          // gained an alias (or a suffix rule) still merge into the
+          // canonical row instead of splitting the count.
+          const re = normalizeVenue(display) ?? normalizeVenue(key);
+          const k = re?.key ?? key;
+          const d = re?.display ?? display;
+          const cur = byKey.get(k) ?? { display: d, count: 0 };
+          cur.count += 1;
+          byKey.set(k, cur);
         }
       }
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
+    };
+    // Subscriber votes (stored on the subscriber blob) and anonymous
+    // votes (votes/ prefix, one per IP) count the same way.
+    for (const prefix of ["subscribers/", "votes/"]) {
+      let cursor: string | undefined;
+      do {
+        const page = await list({ prefix, limit: 100, cursor });
+        for (const b of page.blobs) {
+          const data = await readJson<SubscriberRecord>(b.url, token);
+          countVenue(data?.venue);
+        }
+        cursor = page.hasMore ? page.cursor : undefined;
+      } while (cursor);
+    }
     return [...byKey.entries()]
       .map(([key, { display, count }]) => ({
         key,

@@ -11,6 +11,8 @@ import { normalizeVenue, type VenueVote } from "@/lib/venue-votes";
 // The signup form also carries an optional "which bar next?" venue vote,
 // stored on the subscriber blob and aggregated into the public "Wanted at"
 // leaderboard. Resubmitting with a venue updates an existing subscriber's vote.
+// The vote also works without an email (the homepage vote form): anonymous
+// votes are stored one per IP under votes/ and aggregated the same way.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RL_MAX = 10;
@@ -77,12 +79,17 @@ export async function POST(req: NextRequest) {
 
   const email =
     typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!EMAIL_RE.test(email) || email.length > 254) {
+  // Email is required for a signup, but the venue vote also works on its
+  // own (anonymous, one per IP) — the homepage vote form carries no email.
+  if (email && (!EMAIL_RE.test(email) || email.length > 254)) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
 
   // Optional venue vote; a bad value never blocks the signup.
   const venue = normalizeVenue(body.venue);
+  if (!email && !venue) {
+    return NextResponse.json({ error: "invalid_email" }, { status: 400 });
+  }
   // Optional attribution channel (?src=flyer, ?src=instagram, ...).
   const src = normalizeSrc(body.src);
 
@@ -113,6 +120,25 @@ export async function POST(req: NextRequest) {
     }
   } catch {
     // Rate limiting must never block a legitimate signup.
+  }
+
+  // Anonymous venue vote (no email): one blob per IP, overwritten on
+  // re-vote, aggregated into the leaderboard alongside subscriber votes.
+  if (!email) {
+    try {
+      await put(
+        `votes/${sha(ip)}.json`,
+        JSON.stringify({ venue, ts: Date.now() }),
+        {
+          access: "private",
+          allowOverwrite: true,
+          contentType: "application/json",
+        }
+      );
+      return NextResponse.json({ ok: true, venue: venue?.display ?? null });
+    } catch {
+      return NextResponse.json({ error: "server_error" }, { status: 500 });
+    }
   }
 
   try {
