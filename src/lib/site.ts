@@ -11,17 +11,18 @@ export interface ShowSlot {
 }
 
 export const SHOW = {
-  venue: "Live Wire Lounge",
-  address: "3394 N Milwaukee Ave",
+  venue: "Reggies Music Joint",
+  address: "2105 S State St",
   city: "Chicago, IL",
-  date: "Tuesday, December 15, 2026",
+  date: "Thursday, April 29, 2027",
   /** Doors / first set, America/Chicago. Drives the homepage countdown + show-night flip. */
-  startsAt: "2026-12-15T20:00:00-06:00",
-  dateShort: "Dec 15",
-  shortDate: "12/15/26",
-  detail: "free show",
-  area: "avondale",
+  startsAt: "2027-04-29T20:00:00-05:00",
+  dateShort: "Apr 29",
+  shortDate: "4/29/27",
+  detail: "in rainbows in full",
+  area: "south loop",
   lineup: [
     { time: "8:00", act: "A Thousand Feet Per Second" },
+    { time: "", act: "The Stem Lords" },
   ] as ShowSlot[],
 };

@@ -42,7 +42,7 @@ export const SHOWS: ArchiveShow[] = [
     venue: "Live Wire Lounge",
     address: "3394 N Milwaukee Ave",
     city: "Chicago, IL",
-    status: "upcoming",
+    status: "past",
     bill: [{ time: "8:00", act: "a thousand feet per second" }],
     admission: "Free · 21+",
     note: "Free show. Set at 8 pm.",

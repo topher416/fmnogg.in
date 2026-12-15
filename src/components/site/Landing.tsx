@@ -51,14 +51,14 @@ export default function Landing() {
           </div>
         </div>
         <NextShow />
+        <ShowAlerts />
+        <AlbumBrowser />
         <KaleidoStrip seed={1} />
         <LiveRelease />
         <section aria-label="Video" className="py-10">
           <LiteVideo id="LmZ3yCyWoTI" />
         </section>
-        <AlbumBrowser />
         <KaleidoStrip seed={0} />
-        <ShowAlerts />
         <div className="pb-10 [&>section]:mt-10">
           <Suspense
             fallback={

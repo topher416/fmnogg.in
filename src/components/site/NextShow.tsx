@@ -9,11 +9,11 @@ import { SHOWS } from "@/lib/shows";
 export default function NextShow() {
   const upcoming = SHOWS.filter((s) => s.status === "upcoming" && s.logo);
   return (
-    <section aria-label="Upcoming shows" className="border-b border-white/[0.06] py-10">
-      <p className="mb-5 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35">
+    <section aria-label="Upcoming shows" className="border-b border-white/[0.06] py-7">
+      <p className="mb-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35">
         Upcoming shows
       </p>
-      <div className="space-y-12">
+      <div className="space-y-8">
         {upcoming.map((show) => (
           <div key={show.date}>
             <a
@@ -25,13 +25,13 @@ export default function NextShow() {
               <img
                 src={show.logo}
                 alt={show.venue}
-                className="w-80 max-w-full rounded-[4px] bg-[#e8e2d9] px-4 py-3 sm:w-[28rem]"
+                className="w-52 max-w-full rounded-[4px] bg-[#e8e2d9] px-3 py-2 sm:w-72"
               />
             </a>
-            <h2 className="mt-6 text-[2.2rem] font-semibold leading-none text-white/90 sm:text-[2.8rem]">
+            <h2 className="mt-4 text-[1.55rem] font-semibold leading-none text-white/90 sm:text-[1.9rem]">
               {show.shortDate}
             </h2>
-            <p className="mt-3 text-[1.05rem] text-white/75">{show.detail}</p>
+            <p className="mt-2 text-[0.98rem] text-white/75">{show.detail}</p>
             <p className="mt-1 text-[0.95rem] text-white/45">
               <a
                 href={show.mapsUrl}
@@ -47,7 +47,7 @@ export default function NextShow() {
                 href={show.ticketsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex items-center gap-3 rounded-[4px] bg-[#e8e2d9] px-4 py-2.5 transition-opacity hover:opacity-85"
+                className="mt-4 inline-flex items-center gap-3 rounded-[4px] bg-[#e8e2d9] px-4 py-2.5 transition-opacity hover:opacity-85"
               >
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-black/80">
                   get tickets
