@@ -55,7 +55,7 @@ export default function PressPlayer({ tracks }: { tracks: PressTrack[] }) {
               aria-label={isPlaying ? `Pause ${t.title}` : `Play ${t.title}`}
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
                 isPlaying
-                  ? "border-[#00ff9f]/60 text-[#00ff9f]"
+                  ? "border-white/70 text-white"
                   : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
               }`}
             >

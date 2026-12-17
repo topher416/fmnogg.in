@@ -31,9 +31,6 @@ export default function LiveRelease() {
         aria-expanded={open}
         className="group flex w-full items-baseline gap-4 text-left"
       >
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/35">
-          Live
-        </span>
         <span className="flex-1 text-[0.95rem] text-white/80 transition-colors group-hover:text-white">
           {set.date} · {set.venue}, {set.city}
         </span>
@@ -72,7 +69,7 @@ export default function LiveRelease() {
                   }
                   className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
                     isPlaying
-                      ? "border-[#00ff9f]/60 text-[#00ff9f]"
+                      ? "border-white/70 text-white"
                       : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
                   }`}
                 >

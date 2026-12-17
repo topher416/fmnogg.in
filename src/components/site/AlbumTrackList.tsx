@@ -7,10 +7,8 @@ import type { Album } from "@/lib/discography";
 /**
  * Full tracklist for one album.
  * - Covered tracks link to their video page.
- * - Tracks with a recording (but no video) get an inline player.
- *   Live recordings are labelled "Live"; other recordings get no label.
- * - Covered tracks that also have a recording show a dot.
- * - Uncovered tracks render quietly, without a label.
+ * - Tracks with a recording (but no video) get a play button.
+ * - Uncovered tracks render quietly.
  */
 export default function AlbumTrackList({ album }: { album: Album }) {
   const audioRefs = useRef<(HTMLAudioElement | null)[]>([]);
@@ -36,8 +34,7 @@ export default function AlbumTrackList({ album }: { album: Album }) {
       {album.tracks.map((track, i) => {
         const num = String(i + 1).padStart(2, "0");
 
-        // Recording-only track (no video): inline player replaces "not yet".
-        // liveAudio tracks keep the "Live" label; recording tracks get none.
+        // Recording-only track (no video): a play button replaces "not yet".
         const audioSrc = track.liveAudio ?? track.recording;
         if (!track.covered && audioSrc) {
           const isPlaying = playing === i;
@@ -57,16 +54,11 @@ export default function AlbumTrackList({ album }: { album: Album }) {
               <span className="text-base leading-tight text-white/85">
                 {track.title}
               </span>
-              <span className="flex items-center gap-2">
-                {track.liveAudio && (
-                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[#00ff9f]/80">
-                    Live
-                  </span>
-                )}
+              <span className="flex items-center">
                 <button
                   onClick={() => toggleLive(i)}
-                  aria-label={isPlaying ? `Pause ${track.title}${track.liveAudio ? " (live)" : ""}` : `Play ${track.title}${track.liveAudio ? " (live)" : ""}`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#00ff9f]/50 hover:text-[#00ff9f]"
+                  aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-white/40 hover:text-white"
                 >
                   {isPlaying ? (
                     <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" aria-hidden>
@@ -108,12 +100,6 @@ export default function AlbumTrackList({ album }: { album: Album }) {
                 </span>
                 <span className="text-base leading-tight transition-colors text-white/85 group-hover:text-white">
                   {track.title}
-                  {(track.liveAudio || track.recording) && (
-                    <span
-                      className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-[#00ff9f]/70 align-middle"
-                      title={track.liveAudio ? "Live recording available" : "Recording available"}
-                    />
-                  )}
                 </span>
                 <span className="flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] transition-colors text-white/30 group-hover:text-white/70">
                   <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden>
