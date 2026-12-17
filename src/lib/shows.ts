@@ -20,6 +20,9 @@ export interface ArchiveShow {
   admission?: string;
   note?: string;
   youtubeUrl?: string;
+  /** Photo shown with the archive entry. */
+  photo?: string;
+  photoAlt?: string;
   /** Index into LIVE_SETS for the recorded setlist. */
   liveSetIndex?: number;
   /** Homepage upcoming-shows block fields. */
@@ -47,6 +50,8 @@ export const SHOWS: ArchiveShow[] = [
     admission: "Free · 21+",
     note: "Free show.",
     liveSetIndex: 3,
+    photo: "/images/live/livewire-sign.jpg",
+    photoAlt: "Live Wire Lounge chalkboard: a thousand feet per second",
     logo: "/images/livewire-logo.png",
     website: "https://livewireloungechicago.com",
     mapsUrl:

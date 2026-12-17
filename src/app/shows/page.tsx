@@ -55,6 +55,14 @@ export default function ShowsPage() {
                   {show.address ? ` — ${show.address}` : ""} · {show.city}
                 </p>
 
+                {show.photo ? (
+                  <img
+                    src={show.photo}
+                    alt={show.photoAlt ?? ""}
+                    className="mt-5 w-full max-w-[420px] border border-white/10"
+                  />
+                ) : null}
+
                 <ol className="mt-4 space-y-1.5">
                   {show.bill.map((slot, i) => (
                     <li
