@@ -104,6 +104,16 @@ function tl1009(title: string, covered: boolean, liveFile: string, video?: strin
   return tr;
 }
 
+/** Live audio base for the Live Wire Lounge 2026-12-15 set. */
+const LIVE_BASE_LW = `${AUDIO_CDN}/live/live-wire-lounge-2026-12-15`;
+
+/** Helper to declare a track with a live recording from Live Wire Lounge. */
+function tlLW(title: string, liveFile: string): Track {
+  const tr = t(title, false);
+  tr.liveAudio = `${LIVE_BASE_LW}/${liveFile}`;
+  return tr;
+}
+
 /** Audio base for the October 26, 2026 rehearsal recordings (highest take per song). */
 const REHEARSAL_BASE = `${AUDIO_CDN}/rehearsal-2026-10-26`;
 
@@ -147,17 +157,17 @@ export const ALBUMS: Album[] = [
     bg: "#0a0505",
     mode: "pulse",
     tracks: [
-      tl("Planet Telex", true, "09-planet-telex.m4a", "Planet Telex"),
-      tl1009("The Bends", true, "04-the-bends.m4a", "The Bends"),
+      tlLW("Planet Telex", "02-planet-telex.m4a"),
+      tlLW("The Bends", "04-the-bends.m4a"),
       t("High and Dry", true, "High and Dry"),
       t("Fake Plastic Trees", false),
       t("Bones", true, "Bones"),
       t("(Nice Dream)", false),
       tl17("Just", true, "07-just.m4a", "Just"),
-      t("My Iron Lung", true, "My Iron Lung"),
+      tlLW("My Iron Lung", "14-my-iron-lung.m4a"),
       t("Bullet Proof ... I Wish I Was", false),
       t("Black Star", false),
-      tre("Sulk", "sulk.m4a"),
+      tlLW("Sulk", "07-sulk.m4a"),
       t("Street Spirit (Fade Out)", true, "Street Spirit (Fade Out)"),
     ],
   },
@@ -171,14 +181,14 @@ export const ALBUMS: Album[] = [
     mode: "bars",
     tracks: [
       t("Airbag", true, "Airbag"),
-      tl17("Paranoid Android", true, "09-paranoid-android.m4a", "Paranoid Android"),
-      tl1009("Subterranean Homesick Alien", true, "03-subterranean-homesick-alien.m4a", "Subterranean Homesick Alien"),
+      tlLW("Paranoid Android", "16-paranoid-android.m4a"),
+      tlLW("Subterranean Homesick Alien", "13-subterranean-homesick-alien.m4a"),
       t("Exit Music (For a Film)", true, "Exit Music (For a Film)"),
       t("Let Down", true, "Let Down"),
       t("Karma Police", true, "Karma Police"),
       t("Fitter Happier", false),
-      t("Electioneering", true, "Electioneering"),
-      tl("Climbing Up the Walls", true, "03-climbing-up-the-walls.m4a", "Climbing Up the Walls"),
+      tlLW("Electioneering", "11-electioneering.m4a"),
+      tlLW("Climbing Up the Walls", "05-climbing-up-the-walls.m4a"),
       t("No Surprises", false),
       t("Lucky", true, "Lucky"),
       tl("The Tourist", true, "05-the-tourist.m4a", "The Tourist"),
@@ -202,7 +212,7 @@ export const ALBUMS: Album[] = [
       tl("Optimistic", false, "02-optimistic.m4a"),
       t("In Limbo", false),
       t("Idioteque", true, "Idioteque"),
-      tre("Morning Bell", "morning-bell.m4a"),
+      tlLW("Morning Bell", "06-morning-bell.m4a"),
       t("Motion Picture Soundtrack", false),
     ],
   },
@@ -218,7 +228,7 @@ export const ALBUMS: Album[] = [
       t("Packt Like Sardines in a Crushd Tin Box", false),
       t("Pyramid Song", false),
       t("Pulk / Pull Revolving Doors", false),
-      tl17("You and Whose Army?", false, "01-you-and-whose-army.m4a"),
+      tlLW("You and Whose Army?", "01-you-and-whose-army.m4a"),
       t("I Might Be Wrong", true, "I Might Be Wrong"),
       t("Knives Out", true, "Knives Out"),
       t("Morning Bell / Amnesiac", false),
@@ -237,15 +247,15 @@ export const ALBUMS: Album[] = [
     bg: "#05080a",
     mode: "crystals",
     tracks: [
-      tl1009("2 + 2 = 5", false, "02-2-plus-2-equals-5.m4a"),
+      tlLW("2 + 2 = 5", "12-2-plus-2-equals-5.m4a"),
       t("Sit Down. Stand Up.", false),
       t("Sail to the Moon", false),
       t("Backdrifts", false),
-      tl("Go to Sleep", false, "04-go-to-sleep.m4a"),
-      tre("Where I End and You Begin", "where-i-end-and-you-begin.m4a"),
+      tlLW("Go to Sleep", "08-go-to-sleep.m4a"),
+      tlLW("Where I End and You Begin", "09-where-i-end-and-you-begin.m4a"),
       t("We Suck Young Blood", false),
       t("The Gloaming", false),
-      tl("There There", true, "10-there-there.m4a", "There There"),
+      tlLW("There There", "17-there-there.m4a"),
       t("I Will", false),
       t("A Punch Up at a Wedding", true, "A Punch Up at a Wedding"),
       tl17("Myxomatosis", true, "05-myxomatosis.m4a", "Myxomatosis"),
@@ -264,8 +274,8 @@ export const ALBUMS: Album[] = [
     tracks: [
       tre("15 Step", "15-step.m4a"),
       tl17("Bodysnatchers", true, "02-bodysnatchers.m4a", "Bodysnatchers"),
-      tl("Nude", true, "08-nude.m4a", "Nude"),
-      tl1009("Weird Fishes / Arpeggi", true, "01-weird-fishes.m4a", "Weird Fishes _ Arpeggi"),
+      tlLW("Nude", "15-nude.m4a"),
+      tlLW("Weird Fishes / Arpeggi", "03-weird-fishes.m4a"),
       tre("All I Need", "all-i-need.m4a"),
       t("Faust Arp", false),
       tl17("Reckoner", true, "06-reckoner.m4a", "Reckoner"),
@@ -283,7 +293,7 @@ export const ALBUMS: Album[] = [
     bg: "#060a03",
     mode: "tree",
     tracks: [
-      tre("Bloom", "bloom.m4a"),
+      tlLW("Bloom", "10-bloom.m4a"),
       t("Morning Mr Magpie", false),
       t("Little by Little", false),
       t("Feral", false),
@@ -328,6 +338,32 @@ export interface LiveSet {
 }
 
 export const LIVE_SETS: LiveSet[] = [
+  {
+    title: "Live at Live Wire Lounge",
+    date: "December 15, 2026",
+    dateShort: "Dec 15, 2026",
+    venue: "Live Wire Lounge",
+    city: "Chicago, IL",
+    tracks: [
+      { album: "amnesiac", track: "you-and-whose-army" },
+      { album: "the-bends", track: "planet-telex" },
+      { album: "in-rainbows", track: "weird-fishes-arpeggi" },
+      { album: "the-bends", track: "the-bends" },
+      { album: "ok-computer", track: "climbing-up-the-walls" },
+      { album: "kid-a", track: "morning-bell" },
+      { album: "the-bends", track: "sulk" },
+      { album: "hail-to-the-thief", track: "go-to-sleep" },
+      { album: "hail-to-the-thief", track: "where-i-end-and-you-begin" },
+      { album: "the-king-of-limbs", track: "bloom" },
+      { album: "ok-computer", track: "electioneering" },
+      { album: "hail-to-the-thief", track: "2-2-5" },
+      { album: "ok-computer", track: "subterranean-homesick-alien" },
+      { album: "the-bends", track: "my-iron-lung" },
+      { album: "in-rainbows", track: "nude" },
+      { album: "ok-computer", track: "paranoid-android" },
+      { album: "hail-to-the-thief", track: "there-there" },
+    ],
+  },
   {
     title: "Live at Montrose Saloon",
     date: "October 9, 2026",
@@ -376,32 +412,6 @@ export const LIVE_SETS: LiveSet[] = [
       { album: "the-bends", track: "just" },
       { album: "in-rainbows", track: "nude" },
       { album: "ok-computer", track: "paranoid-android" },
-    ],
-  },
-  {
-    title: "Live at Live Wire Lounge",
-    date: "December 15, 2026",
-    dateShort: "Dec 15, 2026",
-    venue: "Live Wire Lounge",
-    city: "Chicago, IL",
-    tracks: [
-      { album: "amnesiac", track: "you-and-whose-army" },
-      { album: "the-bends", track: "planet-telex" },
-      { album: "in-rainbows", track: "weird-fishes-arpeggi" },
-      { album: "the-bends", track: "the-bends" },
-      { album: "ok-computer", track: "climbing-up-the-walls" },
-      { album: "kid-a", track: "morning-bell" },
-      { album: "the-bends", track: "sulk" },
-      { album: "hail-to-the-thief", track: "go-to-sleep" },
-      { album: "hail-to-the-thief", track: "where-i-end-and-you-begin" },
-      { album: "the-king-of-limbs", track: "bloom" },
-      { album: "ok-computer", track: "electioneering" },
-      { album: "hail-to-the-thief", track: "2-2-5" },
-      { album: "ok-computer", track: "subterranean-homesick-alien" },
-      { album: "the-bends", track: "my-iron-lung" },
-      { album: "in-rainbows", track: "nude" },
-      { album: "ok-computer", track: "paranoid-android" },
-      { album: "hail-to-the-thief", track: "there-there" },
     ],
   },
 ];
