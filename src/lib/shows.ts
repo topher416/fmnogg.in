@@ -101,6 +101,7 @@ export const SHOWS: ArchiveShow[] = [
       { time: "10:30", act: "Three Men*" },
     ],
     admission: "$15 at the door · 21+",
+    youtubeUrl: "https://youtu.be/LmZ3yCyWoTI",
     liveSetIndex: 1,
   },
   {

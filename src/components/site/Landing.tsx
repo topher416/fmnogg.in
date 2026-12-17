@@ -6,7 +6,7 @@ import LiveRelease from "./LiveRelease";
 import AlbumBrowser from "./AlbumBrowser";
 import Kaleidoscope from "./Kaleidoscope";
 import ShowAlerts from "./ShowAlerts";
-import LiteVideo from "./LiteVideo";
+import DriveVideo from "./DriveVideo";
 import MinotaurCharm from "./MinotaurCharm";
 import NextShow from "./NextShow";
 import VenueLeaderboard from "./VenueLeaderboard";
@@ -57,7 +57,10 @@ export default function Landing() {
         <KaleidoStrip seed={1} />
         <LiveRelease />
         <section aria-label="Video" className="py-10">
-          <LiteVideo id="LmZ3yCyWoTI" />
+          <DriveVideo
+            fileId="1bs-xY4oZmj5kNu9FVKuaHscDuYndRWtA"
+            poster="/images/live/livewire-poster.jpg"
+          />
         </section>
         <KaleidoStrip seed={0} />
         <div className="pb-10 [&>section]:mt-10">
