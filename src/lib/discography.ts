@@ -378,6 +378,32 @@ export const LIVE_SETS: LiveSet[] = [
       { album: "ok-computer", track: "paranoid-android" },
     ],
   },
+  {
+    title: "Live at Live Wire Lounge",
+    date: "December 15, 2026",
+    dateShort: "Dec 15, 2026",
+    venue: "Live Wire Lounge",
+    city: "Chicago, IL",
+    tracks: [
+      { album: "amnesiac", track: "you-and-whose-army" },
+      { album: "the-bends", track: "planet-telex" },
+      { album: "in-rainbows", track: "weird-fishes-arpeggi" },
+      { album: "the-bends", track: "the-bends" },
+      { album: "ok-computer", track: "climbing-up-the-walls" },
+      { album: "kid-a", track: "morning-bell" },
+      { album: "the-bends", track: "sulk" },
+      { album: "hail-to-the-thief", track: "go-to-sleep" },
+      { album: "hail-to-the-thief", track: "where-i-end-and-you-begin" },
+      { album: "the-king-of-limbs", track: "bloom" },
+      { album: "ok-computer", track: "electioneering" },
+      { album: "hail-to-the-thief", track: "2-2-5" },
+      { album: "ok-computer", track: "subterranean-homesick-alien" },
+      { album: "the-bends", track: "my-iron-lung" },
+      { album: "in-rainbows", track: "nude" },
+      { album: "ok-computer", track: "paranoid-android" },
+      { album: "hail-to-the-thief", track: "there-there" },
+    ],
+  },
 ];
 
 /** Resolve a LiveSet's track entries to full Track objects with album context. */

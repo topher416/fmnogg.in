@@ -45,7 +45,8 @@ export const SHOWS: ArchiveShow[] = [
     status: "past",
     bill: [{ time: "8:00", act: "a thousand feet per second" }],
     admission: "Free · 21+",
-    note: "Free show. Set at 8 pm.",
+    note: "Free show.",
+    liveSetIndex: 3,
     logo: "/images/livewire-logo.png",
     website: "https://livewireloungechicago.com",
     mapsUrl:
